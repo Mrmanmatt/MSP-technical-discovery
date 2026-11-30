@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Technical Discovery Guide</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#14202e;--mute:#5b6878;--line:#d6dce4;--accent:#0b5c7a;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#dff3e7;--part:#8a5a00;--partbg:#fdf0cf;--gap:#b0263a;--gapbg:#fbe0e4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161e;--card:#18222d;--ink:#e8edf3;--mute:#9aa8b8;--line:#2b3947;--accent:#5cc0e3;--accent-ink:#06222d;--ok:#6fd49b;--okbg:#14382a;--part:#f0be5a;--partbg:#3a2e10;--gap:#ff8d9d;--gapbg:#40181f;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 80px}
+main{max-width:760px;margin:0 auto;padding:16px}
+header.top{background:var(--accent);color:var(--accent-ink);padding:14px 16px;position:sticky;top:0;z-index:5}
+header.top div{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header.top b{font-size:17px;flex:1}
+button{font:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hbtn{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:6px 12px}
+h1{font-size:24px;margin:8px 0 4px}
+h2{font-size:20px;margin:4px 0}
+p.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.meta{display:grid;gap:10px}
+@media(min-width:600px){.meta{grid-template-columns:1fr 1fr 1fr}}
+label.f{display:block;font-size:14px;color:var(--mute)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:4px}
+textarea{min-height:76px;resize:vertical}
+.area{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 10px}
+.area .t{flex:1}
+.area .t b{display:block}
+.area .t span{color:var(--mute);font-size:14px}
+.ring{min-width:54px;text-align:center;font-size:14px;font-weight:600;border-radius:20px;padding:4px 8px;background:var(--bg);border:1px solid var(--line)}
+.ring.done{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 4px;font-weight:600}
+.q .why{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 4px;min-height:46px}
+.seg button.on.y{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.seg button.on.p{background:var(--partbg);border-color:var(--part);color:var(--part);font-weight:700}
+.seg button.on.n{background:var(--gapbg);border-color:var(--gap);color:var(--gap);font-weight:700}
+.nav{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:12px;font-weight:600}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:8px;margin:10px 0 4px;font-size:15px}
+.gl{margin:6px 0;padding-left:0;list-style:none}
+.gl li{padding:8px 10px;border-radius:8px;margin:6px 0}
+.gl .n{background:var(--gapbg)}.gl .p{background:var(--partbg)}
+.gl small{display:block;color:var(--mute)}
+.legend{font-size:14px;color:var(--mute);margin:0 0 10px}
+.danger{color:var(--gap)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px}
+@media print{header.top,.nav,.noprint{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><div><b id="ttl">Technical Discovery Guide</b><button class="hbtn" id="hb" hidden>Home</button></div></header>
+<main id="app"></main>
+
+<script>
+// ---------- Content: edit this section to add or change discovery areas ----------
+const AREAS=[
+{id:"biz",name:"Partner profile and strategy",desc:"Who they are and where they want to go",qs:[
+["Do they have a clear view of their target customer segments and verticals?","Sets which Splunk use cases and packages matter most."],
+["How big is the business: headcount, customers, and recurring revenue split?","Gauges scale and capacity to take on more Splunk work."],
+["Is there a documented plan for growing their Splunk practice over 12 to 24 months?","Look for targets, owners and investment."],
+["How do they position Splunk against competing platforms in their own portfolio?","Shows whether Splunk is a lead offer or an add-on."],
+["Which partner program tier or specializations are they aiming for?","Link to the next tier’s requirements."]]},
+{id:"port",name:"Portfolio and services",desc:"What they sell and deliver around Splunk",qs:[
+["Which Splunk products do they actively sell and support today?","Enterprise, Cloud Platform, ES, ITSI, Observability, SOAR, and others."],
+["Which services are offered: advisory, implementation, managed, optimization?","Map to the services lifecycle."],
+["Do they offer a managed service (MSSP or MSP) built on Splunk?","Capture service tiers, SLAs and customer count."],
+["Do they bundle their own IP such as apps, content or dashboards?","Reusable IP raises margin and stickiness."],
+["Is there a packaged offer for common use cases such as SOC, ITOps or compliance?","Productized offers scale better than bespoke work."]]},
+{id:"skills",name:"Expertise and certification",desc:"People, skills and capacity",qs:[
+["How many certified Splunk staff do they have, and at which levels?","Admin, Architect, Power User, ES Admin, and so on."],
+["Do they have deep skills in each product they sell (SPL, data onboarding, ES content, ITSI)?","Spot single points of failure."],
+["How do new hires get trained and ramped on Splunk?","Look for a defined onboarding path."],
+["Is there a plan to build skills in areas of growth, such as Observability or SOAR?","Tie to enablement offers."],
+["What is their delivery capacity, and is it a constraint on taking new work?","Ask about bench, subcontractors and utilization."]]},
+{id:"sop",name:"Delivery process and SOPs",desc:"How work is done consistently",qs:[
+["Do they have documented standard operating procedures for deployments and upgrades?","Ask to see one."],
+["Is there a standard method for scoping and discovering customer environments?","Consistent discovery reduces rework."],
+["How do they handle onboarding of new data sources, and how long does it take?","Typical timeline and the repeatable steps."],
+["How are changes, incidents and escalations managed (ITSM tooling, runbooks)?","Check how they interact with Splunk Support."],
+["How is quality checked before handover, and how is customer health tracked?","Health checks, QA reviews, customer success reviews."]]},
+{id:"auto",name:"Automation and tooling",desc:"Repeatability and scale",qs:[
+["Is Splunk infrastructure deployed through code (Terraform, Ansible, Kubernetes)?","Measures maturity and speed of deployment."],
+["Do they manage Splunk config and content in version control with CI/CD?","Content as code, peer review, rollback."],
+["Is customer onboarding automated, for example tenants, indexes, roles and forwarders?","Look for the manual steps that cost time."],
+["Do they automate monitoring of the Splunk platform itself (health, licence, ingest)?","Proactive versus reactive operations."],
+["Where do they use SOAR or other automation in their service offering?","Common growth area for MSPs."]]},
+{id:"sec",name:"Security and compliance services",desc:"SOC, detections and customer assurance",qs:[
+["Do they run a SOC or detection service, and on which Splunk products?","ES, SOAR, UBA, or third-party tools."],
+["How do they develop, test and maintain detection content?","Use of frameworks such as MITRE ATT&CK."],
+["How is multi-tenant data separation handled for customers?","Index, role and tenancy design."],
+["Which certifications or frameworks do they hold (ISO 27001, SOC 2, others)?","Often required by customers and tenders."],
+["How do they meet customer data residency and retention requirements?","Cloud region and archiving options."]]},
+{id:"plat",name:"Platform architecture and operations",desc:"How Splunk is built and run",qs:[
+["What deployment models do they run: on-prem, Splunk Cloud, hybrid?","Note each model’s share and direction of travel."],
+["Do they have a reference architecture and a sizing method?","Compare with Splunk validated architectures."],
+["How is data onboarding and normalization handled (CIM, TAs, ingest pipelines)?","Quality of data drives value."],
+["How do they manage licence usage, ingest growth and cost optimization?","Covers ingest, workload or entity-based licences."],
+["What is their approach to upgrades, patching and platform health monitoring?","Ask about cadence and typical issues."]]},
+{id:"comm",name:"Commercials and business model",desc:"How they make and keep money",qs:[
+["What commercial models do they use: resale, referral, managed service, consumption?","Understand how the deal flows."],
+["How do they price their services: fixed, time and materials, subscription?","Look for margin and predictability."],
+["How do they quote and size Splunk deals, and how long does it take?","Slow quoting loses deals."],
+["What is the attach rate of services to licence sales?","A key indicator of practice maturity."],
+["Which commercial blockers do they hit with Splunk (pricing, terms, billing, contracts)?","Capture for internal escalation."]]},
+{id:"gtm",name:"Go-to-market and customers",desc:"Pipeline, references and joint selling",qs:[
+["How do they generate Splunk pipeline: marketing, outbound, referrals, Splunk co-sell?","Identify gaps to support."],
+["Do they have customer references and case studies for Splunk work?","Used in sales and program reviews."],
+["How do they work with the Splunk account team on opportunities?","Check deal registration and cadence."],
+["Which customer problems do they most often win on?","Reveals strongest use cases."],
+["What stops them from winning more Splunk business today?","Open question, listen first."]]},
+{id:"eco",name:"Ecosystem and integrations",desc:"Other tools in their stack",qs:[
+["Which cloud platforms do they work with (AWS, Azure, GCP)?","Marketplace routes may apply."],
+["Which adjacent tools do they integrate (ITSM, EDR, firewall, identity, ticketing)?","Shows integration depth."],
+["Do they build or maintain custom apps or add-ons?","Check support and Splunkbase listing."],
+["Which other vendor partnerships compete with or complement Splunk?","Understand priorities and conflicts."]]}
+];
+const LS="td-guide-v1";
+let S={meta:{partner:"",contact:"",date:new Date().toISOString().slice(0,10)},a:{},v:"home",cur:0};
+try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.v="home"}}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const key=(i,j)=>AREAS[i].id+"."+j;
+const ans=(i,j)=>S.a[key(i,j)]||{};
+function stats(i){let y=0,p=0,n=0;AREAS[i].qs.forEach((_,j)=>{const s=ans(i,j).s;if(s=="y")y++;else if(s=="p")p++;else if(s=="n")n++});const t=AREAS[i].qs.length;return{y,p,n,t,done:y+p+n,score:Math.round((y*2+p)/(t*2)*100)}}
+function go(v,i){S.v=v;if(i!==undefined)S.cur=i;save();render();window.scrollTo(0,0)}
+function render(){
+ $("#hb").hidden=S.v=="home";
+ $("#ttl").textContent=S.v=="home"?"Technical Discovery Guide":S.v=="sum"?"Summary":AREAS[S.cur].name;
+ $("#app").innerHTML=S.v=="home"?home():S.v=="sum"?summary():area();
+}
+function home(){
+ const all=AREAS.reduce((a,_,i)=>a+stats(i).done,0),tot=AREAS.reduce((a,x)=>a+x.qs.length,0);
+ return `<h1>Discovery with a partner</h1>
+ <p class="lead">Work through the areas in any order. Ask each question, tap how the partner stands, and jot a note. Skip what is not relevant. Your answers save on this device.</p>
+ <div class="card meta">
+  <label class="f">Partner<input id="m1" value="${esc(S.meta.partner)}" placeholder="Partner name"></label>
+  <label class="f">Contact<input id="m2" value="${esc(S.meta.contact)}" placeholder="Who you met"></label>
+  <label class="f">Date<input id="m3" type="date" value="${esc(S.meta.date)}"></label>
+ </div>
+ <div class="row"><span>${all} of ${tot} questions answered</span></div>
+ <div class="bar" style="margin-bottom:14px"><i style="width:${all/tot*100}%"></i></div>
+ ${AREAS.map((a,i)=>{const s=stats(i);return `<button class="area" onclick="go('area',${i})"><span class="t"><b>${a.name}</b><span>${a.desc}</span></span><span class="ring ${s.done==s.t?"done":""}">${s.done}/${s.t}</span></button>`}).join("")}
+ <div class="nav"><button class="btn" onclick="go('sum')">View summary</button></div>
+ <p style="text-align:center;margin-top:24px"><button class="hbtn danger" style="color:var(--gap)" onclick="resetAll()">Clear all answers</button></p>`;
+}
+function area(){
+ const i=S.cur,A=AREAS[i],s=stats(i);
+ return `<h2>${A.name}</h2><p class="legend">${s.done} of ${s.t} answered. In place means strong and repeatable. Partial means some or inconsistent. Gap means missing.</p>
+ <div class="card">${A.qs.map((q,j)=>{const a=ans(i,j);return `<div class="q"><p>${q[0]}</p><p class="why">${q[1]}</p>
+  <div class="seg" role="group" aria-label="Status">${[["y","In place"],["p","Partial"],["n","Gap"]].map(b=>`<button class="${b[0]} ${a.s==b[0]?"on":""}" aria-pressed="${a.s==b[0]}" onclick="setS(${i},${j},'${b[0]}')">${b[1]}</button>`).join("")}</div>
+  <textarea placeholder="Notes" aria-label="Notes" oninput="setN(${i},${j},this.value)">${esc(a.n)}</textarea></div>`}).join("")}</div>
+ <div class="nav">${i>0?`<button class="btn alt" onclick="go('area',${i-1})">Previous</button>`:""}${i<AREAS.length-1?`<button class="btn" onclick="go('area',${i+1})">Next area</button>`:`<button class="btn" onclick="go('sum')">View summary</button>`}</div>`;
+}
+function setS(i,j,v){const k=key(i,j);const a=S.a[k]=S.a[k]||{};a.s=a.s==v?"":v;save();const y=scrollY;render();scrollTo(0,y)}
+function setN(i,j,v){const k=key(i,j);(S.a[k]=S.a[k]||{}).n=v;save()}
+function listFor(st){const out=[];AREAS.forEach((A,i)=>A.qs.forEach((q,j)=>{const a=ans(i,j);if(a.s==st)out.push({area:A.name,q:q[0],n:a.n})}));return out}
+function summary(){
+ const g=listFor("n"),p=listFor("p");
+ return `<div class="card"><b>${esc(S.meta.partner)||"Partner not named"}</b><br><span class="legend">${esc(S.meta.contact)} ${esc(S.meta.date)}</span>
+ ${AREAS.map((A,i)=>{const s=stats(i);return `<div class="row"><span>${A.name}</span><span>${s.done?s.score+"%":"Not started"}</span></div><div class="bar"><i style="width:${s.score}%"></i></div>`}).join("")}</div>
+ <h2>Gaps (${g.length})</h2>${g.length?`<ul class="gl">${g.map(x=>`<li class="n">${x.q}<small>${x.area}${x.n?": "+esc(x.n):""}</small></li>`).join("")}</ul>`:`<p class="lead">No gaps marked yet.</p>`}
+ <h2>Partial (${p.length})</h2>${p.length?`<ul class="gl">${p.map(x=>`<li class="p">${x.q}<small>${x.area}${x.n?": "+esc(x.n):""}</small></li>`).join("")}</ul>`:`<p class="lead">Nothing marked partial yet.</p>`}
+ <div class="nav noprint"><button class="btn" onclick="copyTxt()">Copy as text</button><button class="btn alt" onclick="print()">Print or save PDF</button></div>`;
+}
+function copyTxt(){
+ let t=`Technical discovery: ${S.meta.partner||"Partner"}\n${S.meta.contact||""} ${S.meta.date}\n`;
+ AREAS.forEach((A,i)=>{const s=stats(i);t+=`\n## ${A.name} (${s.done?s.score+"%":"not started"})\n`;A.qs.forEach((q,j)=>{const a=ans(i,j);if(a.s||a.n)t+=`- [${{y:"In place",p:"Partial",n:"Gap",undefined:"-"}[a.s]||"-"}] ${q[0]}${a.n?"\n  Notes: "+a.n.replace(/\n/g,"\n  "):""}\n`})});
+ const done=()=>toast("Copied to clipboard");
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>fallback(t));else fallback(t);
+}
+function fallback(t){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copied to clipboard")}catch(e){toast("Copy failed. Use Print instead.")}x.remove()}
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function resetAll(){if(confirm("Clear all answers and notes for this partner? This cannot be undone.")){S.a={};S.meta={partner:"",contact:"",date:new Date().toISOString().slice(0,10)};save();render()}}
+document.addEventListener("input",e=>{const m={m1:"partner",m2:"contact",m3:"date"}[e.target.id];if(m){S.meta[m]=e.target.value;save()}});
+$("#hb").onclick=()=>go("home");
+render();
+</script>
+</body>
+</html>
