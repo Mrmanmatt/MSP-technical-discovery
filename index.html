@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Partner Technical Discovery Guide</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Partner Discovery Tool</title>
 <style>
 :root{--bg:#eef1f5;--card:#fff;--ink:#14202e;--mute:#5b6878;--line:#d6dce4;--accent:#0b5c7a;--accent-ink:#fff;--ok:#1f7a4d;--okbg:#dff3e7;--part:#8a5a00;--partbg:#fdf0cf;--gap:#b0263a;--gapbg:#fbe0e4;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0f161e;--card:#18222d;--ink:#e8edf3;--mute:#9aa8b8;--line:#2b3947;--accent:#5cc0e3;--accent-ink:#06222d;--ok:#6fd49b;--okbg:#14382a;--part:#f0be5a;--partbg:#3a2e10;--gap:#ff8d9d;--gapbg:#40181f;color-scheme:dark}}
@@ -55,14 +51,25 @@ textarea{min-height:76px;resize:vertical}
 .danger{color:var(--gap)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px}
 @media print{header.top,.nav,.noprint{display:none}body{background:#fff;color:#000}}
-</style>
-</head>
-<body>
-<header class="top"><div><b id="ttl">Technical Discovery Guide</b><button class="hbtn" id="hb" hidden>Home</button></div></header>
-<main id="app"></main>
 
+.seg5{grid-template-columns:repeat(5,1fr);gap:5px}.seg5 button{font-size:13px;padding:8px 2px;min-height:44px}
+.seg button.on.u{background:var(--bg);border-color:var(--mute);color:var(--ink);font-weight:700}.seg button.on.x{background:var(--line);border-color:var(--mute);color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 10px;font-size:13px}
+.chips button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:600;padding:6px 0}
+.fu{padding:8px 0 8px 10px;border-left:3px solid var(--line);margin:6px 0}.fu span{font-size:15px}
+.lnk{background:none;border:0;color:var(--accent);padding:8px 0;text-decoration:underline}
+.stats{display:flex;flex-wrap:wrap;gap:6px}.pl{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:3px 10px;font-size:13px}
+.pl.y{background:var(--okbg);color:var(--ok)}.pl.p{background:var(--partbg);color:var(--part)}.pl.n{background:var(--gapbg);color:var(--gap)}
+.nav.wrap{flex-wrap:wrap}.nav.wrap .btn{flex:1 1 120px}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:4px}
+.rep{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+#st{font-size:13px;opacity:.85}
+@media print{.rep{border:0;padding:0}}
+</style></head><body>
+<header class="top"><div><b id="ttl">Partner Discovery</b><span id="st">Autosave on</span><button class="hbtn" id="hb" hidden>Back</button></div></header>
+<main id="app"></main>
 <script>
-// ---------- Content: edit this section to add or change discovery areas ----------
 const AREAS=[
 {id:"biz",name:"Partner profile and strategy",desc:"Who they are and where they want to go",qs:[
 ["Do they have a clear view of their target customer segments and verticals?","Sets which Splunk use cases and packages matter most."],
@@ -124,67 +131,102 @@ const AREAS=[
 ["Do they build or maintain custom apps or add-ons?","Check support and Splunkbase listing."],
 ["Which other vendor partnerships compete with or complement Splunk?","Understand priorities and conflicts."]]}
 ];
-const LS="td-guide-v1";
-let S={meta:{partner:"",contact:"",date:new Date().toISOString().slice(0,10)},a:{},v:"home",cur:0};
-try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.v="home"}}catch(e){}
-const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s);
-const esc=t=>(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const key=(i,j)=>AREAS[i].id+"."+j;
-const ans=(i,j)=>S.a[key(i,j)]||{};
-function stats(i){let y=0,p=0,n=0;AREAS[i].qs.forEach((_,j)=>{const s=ans(i,j).s;if(s=="y")y++;else if(s=="p")p++;else if(s=="n")n++});const t=AREAS[i].qs.length;return{y,p,n,t,done:y+p+n,score:Math.round((y*2+p)/(t*2)*100)}}
-function go(v,i){S.v=v;if(i!==undefined)S.cur=i;save();render();window.scrollTo(0,0)}
-function render(){
- $("#hb").hidden=S.v=="home";
- $("#ttl").textContent=S.v=="home"?"Technical Discovery Guide":S.v=="sum"?"Summary":AREAS[S.cur].name;
- $("#app").innerHTML=S.v=="home"?home():S.v=="sum"?summary():area();
-}
-function home(){
- const all=AREAS.reduce((a,_,i)=>a+stats(i).done,0),tot=AREAS.reduce((a,x)=>a+x.qs.length,0);
- return `<h1>Discovery with a partner</h1>
- <p class="lead">Work through the areas in any order. Ask each question, tap how the partner stands, and jot a note. Skip what is not relevant. Your answers save on this device.</p>
- <div class="card meta">
-  <label class="f">Partner<input id="m1" value="${esc(S.meta.partner)}" placeholder="Partner name"></label>
-  <label class="f">Contact<input id="m2" value="${esc(S.meta.contact)}" placeholder="Who you met"></label>
-  <label class="f">Date<input id="m3" type="date" value="${esc(S.meta.date)}"></label>
- </div>
- <div class="row"><span>${all} of ${tot} questions answered</span></div>
- <div class="bar" style="margin-bottom:14px"><i style="width:${all/tot*100}%"></i></div>
- ${AREAS.map((a,i)=>{const s=stats(i);return `<button class="area" onclick="go('area',${i})"><span class="t"><b>${a.name}</b><span>${a.desc}</span></span><span class="ring ${s.done==s.t?"done":""}">${s.done}/${s.t}</span></button>`}).join("")}
- <div class="nav"><button class="btn" onclick="go('sum')">View summary</button></div>
- <p style="text-align:center;margin-top:24px"><button class="hbtn danger" style="color:var(--gap)" onclick="resetAll()">Clear all answers</button></p>`;
-}
-function area(){
- const i=S.cur,A=AREAS[i],s=stats(i);
- return `<h2>${A.name}</h2><p class="legend">${s.done} of ${s.t} answered. In place means strong and repeatable. Partial means some or inconsistent. Gap means missing.</p>
- <div class="card">${A.qs.map((q,j)=>{const a=ans(i,j);return `<div class="q"><p>${q[0]}</p><p class="why">${q[1]}</p>
-  <div class="seg" role="group" aria-label="Status">${[["y","In place"],["p","Partial"],["n","Gap"]].map(b=>`<button class="${b[0]} ${a.s==b[0]?"on":""}" aria-pressed="${a.s==b[0]}" onclick="setS(${i},${j},'${b[0]}')">${b[1]}</button>`).join("")}</div>
-  <textarea placeholder="Notes" aria-label="Notes" oninput="setN(${i},${j},this.value)">${esc(a.n)}</textarea></div>`}).join("")}</div>
- <div class="nav">${i>0?`<button class="btn alt" onclick="go('area',${i-1})">Previous</button>`:""}${i<AREAS.length-1?`<button class="btn" onclick="go('area',${i+1})">Next area</button>`:`<button class="btn" onclick="go('sum')">View summary</button>`}</div>`;
-}
-function setS(i,j,v){const k=key(i,j);const a=S.a[k]=S.a[k]||{};a.s=a.s==v?"":v;save();const y=scrollY;render();scrollTo(0,y)}
-function setN(i,j,v){const k=key(i,j);(S.a[k]=S.a[k]||{}).n=v;save()}
-function listFor(st){const out=[];AREAS.forEach((A,i)=>A.qs.forEach((q,j)=>{const a=ans(i,j);if(a.s==st)out.push({area:A.name,q:q[0],n:a.n})}));return out}
-function summary(){
- const g=listFor("n"),p=listFor("p");
- return `<div class="card"><b>${esc(S.meta.partner)||"Partner not named"}</b><br><span class="legend">${esc(S.meta.contact)} ${esc(S.meta.date)}</span>
- ${AREAS.map((A,i)=>{const s=stats(i);return `<div class="row"><span>${A.name}</span><span>${s.done?s.score+"%":"Not started"}</span></div><div class="bar"><i style="width:${s.score}%"></i></div>`}).join("")}</div>
- <h2>Gaps (${g.length})</h2>${g.length?`<ul class="gl">${g.map(x=>`<li class="n">${x.q}<small>${x.area}${x.n?": "+esc(x.n):""}</small></li>`).join("")}</ul>`:`<p class="lead">No gaps marked yet.</p>`}
- <h2>Partial (${p.length})</h2>${p.length?`<ul class="gl">${p.map(x=>`<li class="p">${x.q}<small>${x.area}${x.n?": "+esc(x.n):""}</small></li>`).join("")}</ul>`:`<p class="lead">Nothing marked partial yet.</p>`}
- <div class="nav noprint"><button class="btn" onclick="copyTxt()">Copy as text</button><button class="btn alt" onclick="print()">Print or save PDF</button></div>`;
-}
-function copyTxt(){
- let t=`Technical discovery: ${S.meta.partner||"Partner"}\n${S.meta.contact||""} ${S.meta.date}\n`;
- AREAS.forEach((A,i)=>{const s=stats(i);t+=`\n## ${A.name} (${s.done?s.score+"%":"not started"})\n`;A.qs.forEach((q,j)=>{const a=ans(i,j);if(a.s||a.n)t+=`- [${{y:"In place",p:"Partial",n:"Gap",undefined:"-"}[a.s]||"-"}] ${q[0]}${a.n?"\n  Notes: "+a.n.replace(/\n/g,"\n  "):""}\n`})});
- const done=()=>toast("Copied to clipboard");
- if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>fallback(t));else fallback(t);
-}
-function fallback(t){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Copied to clipboard")}catch(e){toast("Copy failed. Use Print instead.")}x.remove()}
+const VER=2,K2="td-guide-v2",K1="td-guide-v1";
+const ST=[["y","In place"],["p","Partial"],["n","Gap"],["u","Unknown"],["x","N/A"]];
+const CF=[["pc","Partner confirmed"],["ev","Evidence reviewed"],["as","Engineer assumption"]];
+const FT=[["tr","Technical risk"],["or","Operational risk"],["sr","Security risk"],["cr","Commercial risk"],["go","Growth opportunity"],["eo","Technical enablement opportunity"],["so","Service development opportunity"],["ob","General observation"]];
+const SEV=["Critical","High","Medium","Low"],PRI=["High","Medium","Low"],SRC=[["ei","Engineer-identified"],["pr","Partner-requested"],["ag","Agreed action"]];
+const FUT=["Where do they want to be in 12 to 24 months?","Is there a defined plan to get there?","What is preventing progress?","What support would help?"];
+const FU={
+"port.2":["Which Splunk products underpin the service?","How many customers are supported?","Is the service 24/7?","Is it multi-tenant?","What SLAs are offered?","Is there a documented service architecture?","How are upgrades and maintenance handled?","How is customer onboarding done?","How are ingest and licence costs managed?"],
+"auto.0":["Current: manual, partly automated, standardised or fully automated?",...FUT],
+"skills.0":["How many staff at each certification level?",...FUT],
+"sop.0":["Which procedures are written down and who owns them?",...FUT],
+"plat.1":["Is there HA and DR in the reference design?","Which Splunk validated architectures do they follow?",...FUT],
+"comm.3":["What is the typical services to licence ratio?","What drives the attach rate up or down?",...FUT],
+"gtm.4":["Is it skills, pipeline, commercial terms or capacity?",...FUT],
+"biz.2":["Who owns the plan and how is progress tracked?","What investment is committed?",...FUT]};
+const $=s=>document.querySelector(s),esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
+const lab=(L,k)=>(L.find(x=>x[0]==k)||[,"Unrated"])[1];
+const newRec=()=>({id:uid(),v:VER,created:Date.now(),upd:Date.now(),arch:false,m:{partner:"",contact:"",attendees:"",date:today(),engineer:"",objectives:"",notes:""},a:{},f:[]});
+function norm(r){const d=newRec();r=Object.assign(d,r);r.m=Object.assign(newRec().m,r.m||{});r.a=r.a||{};r.f=r.f||[];r.v=VER;return r}
+let DB={ver:VER,list:[]},R=null,V="home",CA=0,OPEN={};
+try{const s=localStorage.getItem(K2);if(s)DB=JSON.parse(s);else{const o=localStorage.getItem(K1);if(o){const j=JSON.parse(o);if(j.meta&&(j.meta.partner||Object.keys(j.a||{}).length))DB.list.push(norm({m:j.meta,a:j.a}))}}}catch(e){}
+DB.list=(DB.list||[]).map(norm);
+const stat=t=>{const e=$("#st");if(e)e.textContent=t};
+function save(){if(R)R.upd=Date.now();try{localStorage.setItem(K2,JSON.stringify(DB));stat("Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}))}catch(e){stat("Not saved. Export JSON")}}
+const keyOf=(i,j)=>AREAS[i].id+"."+j,q=k=>R.a[k]=R.a[k]||{},fuo=(k,x)=>{const o=q(k);o.fu=o.fu||{};return o.fu[x]=o.fu[x]||{}};
+const ans=(r,i,j)=>r.a[keyOf(i,j)]||{};
+function cnt(r,only){const c={y:0,p:0,n:0,u:0,x:0,t:0,ev:0,pc:0,as:0,nc:0};AREAS.forEach((A,i)=>{if(only!==undefined&&only!=i)return;A.qs.forEach((_,j)=>{c.t++;const a=ans(r,i,j);if(a.s){c[a.s]++;if(a.c)c[a.c]++;else c.nc++}})});c.d=c.y+c.p+c.n+c.u+c.x;return c}
+function render(){const h=$("#hb");h.hidden=V=="home";h.textContent=V=="disc"?"All discoveries":"Back";
+ $("#ttl").textContent=V=="home"?"Partner Discovery":(R.m.partner||"New discovery");
+ $("#app").innerHTML={home,disc,area,fnd,rep}[V]()}
+function go(v,i,id){if(id)R=DB.list.find(r=>r.id==id);if(i!==undefined)CA=i;V=v;render();scrollTo(0,0)}
+function keep(){const y=scrollY;render();scrollTo(0,y)}
+const pills=c=>`<div class="stats"><span class="pl">Answered ${c.d}/${c.t}</span><span class="pl">Unanswered ${c.t-c.d}</span>${ST.map(s=>`<span class="pl ${s[0]}">${s[1]} ${c[s[0]]}</span>`).join("")}</div>`;
+function home(){const row=r=>{const c=cnt(r);return `<div class="card"><b>${esc(r.m.partner)||"Unnamed partner"}</b><br><span class="legend">${esc(r.m.date)}, ${c.d} of ${c.t} answered, ${r.f.length} findings</span><div class="nav wrap"><button class="btn" onclick="go('disc',0,'${r.id}')">Open</button><button class="btn alt" onclick="dup('${r.id}')">Duplicate</button><button class="btn alt" onclick="arch('${r.id}')">${r.arch?"Restore":"Archive"}</button><button class="btn alt" onclick="del('${r.id}')">Delete</button></div></div>`};
+ const act=DB.list.filter(r=>!r.arch),ar=DB.list.filter(r=>r.arch);
+ return `<h1>Partner discovery</h1><p class="lead">Each discovery is a separate record that saves automatically on this device. Export JSON to back up or move records.</p>
+ <div class="nav wrap"><button class="btn" onclick="newD()">New discovery</button><label class="btn alt" style="text-align:center;cursor:pointer">Import JSON<input type="file" accept=".json,application/json" hidden onchange="imp(this)"></label><button class="btn alt" onclick="exp()">Export all</button></div>
+ <div style="margin-top:14px">${act.length?act.map(row).join(""):`<p class="lead">No discoveries yet. Create one to begin.</p>`}</div>
+ ${ar.length?`<h2>Archived</h2>${ar.map(row).join("")}`:""}`}
+function disc(){const M=R.m,c=cnt(R);const fld=(k,l,t)=>`<label class="f">${l}${t=="ta"?`<textarea data-m="${k}">${esc(M[k])}</textarea>`:`<input data-m="${k}" type="${t||"text"}" value="${esc(M[k])}">`}</label>`;
+ return `<div class="card meta">${fld("partner","Partner")}${fld("contact","Primary contact")}${fld("attendees","Other attendees")}${fld("date","Date","date")}${fld("engineer","Engineer")}${fld("objectives","Objectives","ta")}${fld("notes","General notes","ta")}</div>
+ <div class="card">${pills(c)}<p class="legend" style="margin:8px 0 0">Progress shows coverage only. It is not a maturity score.</p></div>
+ <div class="nav wrap"><button class="btn" onclick="go('fnd')">Findings (${R.f.length})</button><button class="btn" onclick="go('rep')">Report</button><button class="btn alt" onclick="exp(R.id)">Export JSON</button></div>
+ <div style="margin-top:14px">${AREAS.map((A,i)=>{const s=cnt(R,i);return `<button class="area" onclick="go('area',${i})"><span class="t"><b>${A.name}</b><span>${A.desc}</span></span><span class="ring ${s.d==s.t?"done":""}">${s.d}/${s.t}</span></button>`}).join("")}</div>`}
+function area(){const i=CA,A=AREAS[i];
+ return `<h2>${A.name}</h2><p class="legend">State and confidence are separate. Skip anything not relevant. Leave a question unanswered until it has actually been discussed.</p><div class="card">${A.qs.map((qq,j)=>{const k=keyOf(i,j),a=ans(R,i,j),f=FU[k];
+ return `<div class="q"><p>${qq[0]}</p><p class="why">${qq[1]}</p>
+ <div class="seg seg5" role="group" aria-label="State">${ST.map(s=>`<button class="${s[0]} ${a.s==s[0]?"on":""}" aria-pressed="${a.s==s[0]}" onclick="setS('${k}','s','${s[0]}')">${s[1]}</button>`).join("")}</div>
+ <div class="chips" role="group" aria-label="Confidence">${CF.map(s=>`<button class="${a.c==s[0]?"on":""}" aria-pressed="${a.c==s[0]}" onclick="setS('${k}','c','${s[0]}')">${s[1]}</button>`).join("")}</div>
+ <textarea data-n="${k}" placeholder="Notes" aria-label="Notes">${esc(a.n)}</textarea>
+ ${f?`<details ${OPEN[k]?"open":""} ontoggle="OPEN['${k}']=this.open"><summary>Follow-up questions (${f.filter((_,x)=>(a.fu||{})[x]&&(a.fu[x].s||a.fu[x].n)).length}/${f.length})</summary>${f.map((t,x)=>{const o=(a.fu||{})[x]||{};return `<div class="fu"><span>${t}</span><div class="chips">${[["y","Yes"],["n","No"],["u","Unsure"]].map(b=>`<button class="${o.s==b[0]?"on":""}" onclick="setF('${k}',${x},'${b[0]}')">${b[1]}</button>`).join("")}</div><input data-fn="${k}|${x}" placeholder="Answer or note" value="${esc(o.n)}"></div>`}).join("")}</details>`:""}
+ <button class="lnk" onclick="addF(${i},${j})">Flag a risk or opportunity</button></div>`}).join("")}</div>
+ <div class="nav">${i>0?`<button class="btn alt" onclick="go('area',${i-1})">Previous</button>`:""}${i<AREAS.length-1?`<button class="btn" onclick="go('area',${i+1})">Next area</button>`:`<button class="btn" onclick="go('disc')">Finish</button>`}</div>`}
+function setS(k,f,v){const a=q(k);a[f]=a[f]==v?"":v;save();keep()}
+function setF(k,x,v){const o=fuo(k,x);o.s=o.s==v?"":v;save();keep()}
+const sel=(id,f,L,v)=>`<select data-f="${id}|${f}"><option value="">Not set</option>${L.map(o=>{const val=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;return `<option value="${val}" ${v==val?"selected":""}>${t}</option>`}).join("")}</select>`;
+const tx=(id,f,l,v)=>`<label class="f">${l}<textarea data-f="${id}|${f}">${esc(v)}</textarea></label>`;
+function fnd(){return `<h2>Findings</h2><p class="legend">Risks, opportunities and observations are recorded separately from question answers.</p>
+ ${R.f.map(f=>`<div class="card"><div class="meta"><label class="f">Type${sel(f.id,"t",FT,f.t)}</label><label class="f">Severity (risks)${sel(f.id,"sv",SEV,f.sv)}</label><label class="f">Source${sel(f.id,"src",SRC,f.src)}</label><label class="f">Priority${sel(f.id,"pr",PRI,f.pr)}</label><label class="f">Suggested owner<input data-f="${f.id}|o" value="${esc(f.o)}"></label><label class="f">Area<input data-f="${f.id}|area" value="${esc(f.area)}"></label></div>
+ ${tx(f.id,"d","Description",f.d)}${tx(f.id,"e","Supporting evidence",f.e)}${tx(f.id,"i","Business impact",f.i)}${tx(f.id,"a","Recommended action",f.a)}
+ <label class="f"><input type="checkbox" style="width:auto" data-f="${f.id}|fl" ${f.fl?"checked":""}> Follow-up required</label><div class="nav"><button class="btn alt" onclick="delF('${f.id}')">Delete finding</button></div></div>`).join("")||`<p class="lead">No findings yet.</p>`}
+ <div class="nav"><button class="btn" onclick="newF()">Add finding</button></div>`}
+function newF(d,area){R.f.push({id:uid(),t:"ob",sv:"",src:"ei",pr:"",o:"",area:area||"",d:d||"",e:"",i:"",a:"",fl:false});save();go("fnd");scrollTo(0,document.body.scrollHeight)}
+function addF(i,j){newF(AREAS[i].qs[j][0],AREAS[i].name)}
+function delF(id){if(confirm("Delete this finding?")){R.f=R.f.filter(f=>f.id!=id);save();keep()}}
+const isR=f=>["tr","or","sr","cr"].includes(f.t),isO=f=>["go","eo","so"].includes(f.t);
+const fl=f=>[`- [${lab(FT,f.t)}${isR(f)?", "+(f.sv||"Severity not set"):""}] ${f.d||"(no description)"} (${lab(SRC,f.src)}${f.area?", "+f.area:""})`,f.e&&"   Evidence: "+f.e,f.i&&"   Impact: "+f.i,f.a&&`   Action: ${f.a}${f.o?" (owner: "+f.o+")":""}${f.pr?", priority "+f.pr:""}`,f.fl&&"   Follow-up required"].filter(Boolean).join("\n");
+function report(r){const m=r.m,c=cnt(r),L=[],P=s=>L.push(s),H=s=>P("\n"+s+"\n"+"=".repeat(s.length));
+ P("PARTNER DISCOVERY REPORT: "+(m.partner||"Unnamed partner"));P(`Date: ${m.date}   Engineer: ${m.engineer||"-"}   Contact: ${m.contact||"-"}`);if(m.attendees)P("Attendees: "+m.attendees);if(m.objectives)P("Objectives: "+m.objectives);
+ if(c.d<c.t)P(`\n*** INCOMPLETE DISCOVERY: ${c.d} of ${c.t} questions answered, ${c.t-c.d} unanswered. This is not a complete assessment. ***`);
+ H("1. Executive overview");P(`Coverage: ${c.d}/${c.t} answered. In place ${c.y}, Partial ${c.p}, Gap ${c.n}, Unknown ${c.u}, N/A ${c.x}, Unanswered ${c.t-c.d}.`);
+ P(`Evidence basis of answered items: Partner confirmed ${c.pc}, Evidence reviewed ${c.ev}, Engineer assumption ${c.as}, Confidence not recorded ${c.nc}.`);
+ const cr=r.f.filter(f=>isR(f)&&["Critical","High"].includes(f.sv));P(`Critical or high risks: ${cr.length}. Total findings: ${r.f.length}.`);if(m.notes)P("\nGeneral notes: "+m.notes);
+ H("2. Assessment by area");AREAS.forEach((A,i)=>{const s=cnt(r,i);P(`\n${A.name}: In place ${s.y}, Partial ${s.p}, Gap ${s.n}, Unknown ${s.u}, N/A ${s.x}, Unanswered ${s.t-s.d}`);
+  A.qs.forEach((qq,j)=>{const a=ans(r,i,j);if(!a.s&&!a.n)return;const fus=(FU[keyOf(i,j)]||[]).map((t,x)=>{const o=(a.fu||{})[x];return o&&(o.s||o.n)?`      - ${t} ${o.s?{y:"Yes",n:"No",u:"Unsure"}[o.s]:""}${o.n?" "+o.n:""}`:null}).filter(Boolean);
+   if(["p","n","u"].includes(a.s)||a.n||fus.length)P(`- [${a.s?lab(ST,a.s):"Not rated"} | ${a.c?lab(CF,a.c):"Confidence not recorded"}] ${qq[0]}${a.n?"\n   Notes: "+a.n:""}${fus.length?"\n"+fus.join("\n"):""}`)})});
+ const sevR=f=>SEV.indexOf(f.sv)<0?9:SEV.indexOf(f.sv),rk=r.f.filter(isR).sort((a,b)=>sevR(a)-sevR(b));
+ H("3. Risks and blockers");P(rk.length?rk.map(fl).join("\n"):"None recorded.");
+ const op=r.f.filter(isO);H("4. Opportunities");SRC.forEach(([k,n])=>{const x=op.filter(f=>f.src==k);if(x.length)P(`\n${n}:\n`+x.map(fl).join("\n"))});if(!op.length)P("None recorded.");
+ const ob=r.f.filter(f=>f.t=="ob");if(ob.length){H("5. Observations");P(ob.map(fl).join("\n"))}
+ const ac=r.f.filter(f=>f.a||f.fl).sort((a,b)=>(a.src=="ag"?0:1)-(b.src=="ag"?0:1)||PRI.indexOf(a.pr||"x")-PRI.indexOf(b.pr||"x"));
+ H("6. Actions and next steps");P(ac.length?ac.map(f=>`- ${f.src=="ag"?"AGREED":"Recommended"}: ${f.a||f.d} | owner: ${f.o||"TBC"} | priority: ${f.pr||"TBC"}${f.fl?" | follow-up required":""}`).join("\n"):"None recorded.");
+ P("\nKey: Partner confirmed = stated by the partner. Evidence reviewed = seen by the engineer. Engineer assumption = inferred, not verified.");return L.join("\n")}
+function rep(){return `<div class="nav noprint"><button class="btn" onclick="cp()">Copy report</button><button class="btn alt" onclick="print()">Print or save PDF</button></div><pre class="rep">${esc(report(R))}</pre>`}
+function cp(){const t=report(R),ok=()=>toast("Report copied");if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>fb(t));else fb(t)}
+function fb(t){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");toast("Report copied")}catch(e){toast("Copy failed. Use Print")}x.remove()}
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function resetAll(){if(confirm("Clear all answers and notes for this partner? This cannot be undone.")){S.a={};S.meta={partner:"",contact:"",date:new Date().toISOString().slice(0,10)};save();render()}}
-document.addEventListener("input",e=>{const m={m1:"partner",m2:"contact",m3:"date"}[e.target.id];if(m){S.meta[m]=e.target.value;save()}});
-$("#hb").onclick=()=>go("home");
+function newD(){const r=newRec();DB.list.unshift(r);R=r;save();go("disc",0,r.id)}
+function dup(id){const o=DB.list.find(r=>r.id==id),r=norm(JSON.parse(JSON.stringify(o)));r.id=uid();r.m.partner=(o.m.partner||"Unnamed")+" (copy)";r.created=Date.now();DB.list.unshift(r);R=null;save();render()}
+function arch(id){const r=DB.list.find(r=>r.id==id);r.arch=!r.arch;save();render()}
+function del(id){const r=DB.list.find(r=>r.id==id);if(confirm(`Delete "${r.m.partner||"Unnamed partner"}"? This cannot be undone. Export JSON first if unsure.`)){DB.list=DB.list.filter(x=>x.id!=id);save();render()}}
+function exp(id){const d=id?{ver:VER,list:DB.list.filter(r=>r.id==id)}:DB,b=new Blob([JSON.stringify(d,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="discovery-"+(id?(R.m.partner||"record").replace(/\W+/g,"-"):"all")+"-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function imp(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),L=Array.isArray(j.list)?j.list:(j.m||j.meta)?[j]:null;if(!L)throw 0;let n=0;L.forEach(o=>{const r=norm(o.meta&&!o.m?{m:o.meta,a:o.a}:o);if(DB.list.some(x=>x.id==r.id))r.id=uid();DB.list.unshift(r);n++});R=null;save();render();toast(n+" discovery imported")}catch(e){toast("Import failed. Not a valid discovery file")}el.value=""};rd.readAsText(f)}
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.m)R.m[d.m]=t.value;else if(d.n)q(d.n).n=t.value;else if(d.fn){const[k,x]=d.fn.split("|");fuo(k,x).n=t.value}else if(d.f){const[id,f]=d.f.split("|"),o=R.f.find(z=>z.id==id);o[f]=t.type=="checkbox"?t.checked:t.value}else return;save();if(d.m=="partner")$("#ttl").textContent=R.m.partner||"New discovery"});
+$("#hb").onclick=()=>go(V=="disc"?"home":"disc");
 render();
-</script>
-</body>
-</html>
+
+</script></body></html>
