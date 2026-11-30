@@ -67,7 +67,7 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px 
 #st{font-size:13px;opacity:.85}
 @media print{.rep{border:0;padding:0}}
 </style></head><body>
-<header class="top"><div><b id="ttl">Partner Discovery</b><span id="st">Autosave on</span><button class="hbtn" id="hb" hidden>Back</button></div></header>
+<header class="top"><div><b id="ttl">Partner Discovery</b><span id="st">Nothing is stored</span><button class="hbtn" id="hb" hidden>Back</button></div></header>
 <main id="app"></main>
 <script>
 const AREAS=[
@@ -152,10 +152,11 @@ const lab=(L,k)=>(L.find(x=>x[0]==k)||[,"Unrated"])[1];
 const newRec=()=>({id:uid(),v:VER,created:Date.now(),upd:Date.now(),arch:false,m:{partner:"",contact:"",attendees:"",date:today(),engineer:"",objectives:"",notes:""},a:{},f:[]});
 function norm(r){const d=newRec();r=Object.assign(d,r);r.m=Object.assign(newRec().m,r.m||{});r.a=r.a||{};r.f=r.f||[];r.v=VER;return r}
 let DB={ver:VER,list:[]},R=null,V="home",CA=0,OPEN={};
-try{const s=localStorage.getItem(K2);if(s)DB=JSON.parse(s);else{const o=localStorage.getItem(K1);if(o){const j=JSON.parse(o);if(j.meta&&(j.meta.partner||Object.keys(j.a||{}).length))DB.list.push(norm({m:j.meta,a:j.a}))}}}catch(e){}
+try{localStorage.removeItem(K2);localStorage.removeItem(K1)}catch(e){}
 DB.list=(DB.list||[]).map(norm);
 const stat=t=>{const e=$("#st");if(e)e.textContent=t};
-function save(){if(R)R.upd=Date.now();try{localStorage.setItem(K2,JSON.stringify(DB));stat("Saved "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}))}catch(e){stat("Not saved. Export JSON")}}
+let DIRTY=false,INFO=false;
+function save(){if(R)R.upd=Date.now();DIRTY=true;stat("Unsaved. Export to keep")}
 const keyOf=(i,j)=>AREAS[i].id+"."+j,q=k=>R.a[k]=R.a[k]||{},fuo=(k,x)=>{const o=q(k);o.fu=o.fu||{};return o.fu[x]=o.fu[x]||{}};
 const ans=(r,i,j)=>r.a[keyOf(i,j)]||{};
 function cnt(r,only){const c={y:0,p:0,n:0,u:0,x:0,t:0,ev:0,pc:0,as:0,nc:0};AREAS.forEach((A,i)=>{if(only!==undefined&&only!=i)return;A.qs.forEach((_,j)=>{c.t++;const a=ans(r,i,j);if(a.s){c[a.s]++;if(a.c)c[a.c]++;else c.nc++}})});c.d=c.y+c.p+c.n+c.u+c.x;return c}
@@ -167,7 +168,9 @@ function keep(){const y=scrollY;render();scrollTo(0,y)}
 const pills=c=>`<div class="stats"><span class="pl">Answered ${c.d}/${c.t}</span><span class="pl">Unanswered ${c.t-c.d}</span>${ST.map(s=>`<span class="pl ${s[0]}">${s[1]} ${c[s[0]]}</span>`).join("")}</div>`;
 function home(){const row=r=>{const c=cnt(r);return `<div class="card"><b>${esc(r.m.partner)||"Unnamed partner"}</b><br><span class="legend">${esc(r.m.date)}, ${c.d} of ${c.t} answered, ${r.f.length} findings</span><div class="nav wrap"><button class="btn" onclick="go('disc',0,'${r.id}')">Open</button><button class="btn alt" onclick="dup('${r.id}')">Duplicate</button><button class="btn alt" onclick="arch('${r.id}')">${r.arch?"Restore":"Archive"}</button><button class="btn alt" onclick="del('${r.id}')">Delete</button></div></div>`};
  const act=DB.list.filter(r=>!r.arch),ar=DB.list.filter(r=>r.arch);
- return `<h1>Partner discovery</h1><p class="lead">Each discovery is a separate record that saves automatically on this device. Export JSON to back up or move records.</p>
+ return `<h1>Partner discovery</h1><p class="lead">Nothing is saved between sessions. Export your discovery as JSON to keep it, and import it to continue.</p>
+ <button class="lnk" onclick="INFO=!INFO;render()">${INFO?"Hide":"How your data is handled"}</button>
+ ${INFO?`<div class="card"><b>No data is stored</b><p>Everything you enter stays in this browser tab only. It is not sent to GitHub, a server or anyone else, and it is not kept in cookies or browser storage. Closing or refreshing the tab clears it.</p><p><b>To keep a discovery:</b> choose Export JSON, then store the file wherever your data policy allows. The file contains everything you typed, including names, so treat it as personal data.</p><p><b>To continue later:</b> choose Import JSON and select that file.</p><p style="margin:0">Because nothing is stored, the next person on a shared device sees nothing from you. Downloaded files stay in the Downloads folder until deleted.</p></div>`:""}
  <div class="nav wrap"><button class="btn" onclick="newD()">New discovery</button><label class="btn alt" style="text-align:center;cursor:pointer">Import JSON<input type="file" accept=".json,application/json" hidden onchange="imp(this)"></label><button class="btn alt" onclick="exp()">Export all</button></div>
  <div style="margin-top:14px">${act.length?act.map(row).join(""):`<p class="lead">No discoveries yet. Create one to begin.</p>`}</div>
  ${ar.length?`<h2>Archived</h2>${ar.map(row).join("")}`:""}`}
@@ -223,9 +226,10 @@ function newD(){const r=newRec();DB.list.unshift(r);R=r;save();go("disc",0,r.id)
 function dup(id){const o=DB.list.find(r=>r.id==id),r=norm(JSON.parse(JSON.stringify(o)));r.id=uid();r.m.partner=(o.m.partner||"Unnamed")+" (copy)";r.created=Date.now();DB.list.unshift(r);R=null;save();render()}
 function arch(id){const r=DB.list.find(r=>r.id==id);r.arch=!r.arch;save();render()}
 function del(id){const r=DB.list.find(r=>r.id==id);if(confirm(`Delete "${r.m.partner||"Unnamed partner"}"? This cannot be undone. Export JSON first if unsure.`)){DB.list=DB.list.filter(x=>x.id!=id);save();render()}}
-function exp(id){const d=id?{ver:VER,list:DB.list.filter(r=>r.id==id)}:DB,b=new Blob([JSON.stringify(d,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="discovery-"+(id?(R.m.partner||"record").replace(/\W+/g,"-"):"all")+"-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function imp(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),L=Array.isArray(j.list)?j.list:(j.m||j.meta)?[j]:null;if(!L)throw 0;let n=0;L.forEach(o=>{const r=norm(o.meta&&!o.m?{m:o.meta,a:o.a}:o);if(DB.list.some(x=>x.id==r.id))r.id=uid();DB.list.unshift(r);n++});R=null;save();render();toast(n+" discovery imported")}catch(e){toast("Import failed. Not a valid discovery file")}el.value=""};rd.readAsText(f)}
+function exp(id){DIRTY=false;stat("Exported "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));const d=id?{ver:VER,list:DB.list.filter(r=>r.id==id)}:DB,b=new Blob([JSON.stringify(d,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="discovery-"+(id?(R.m.partner||"record").replace(/\W+/g,"-"):"all")+"-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function imp(el){const f=el.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result),L=Array.isArray(j.list)?j.list:(j.m||j.meta)?[j]:null;if(!L)throw 0;let n=0;L.forEach(o=>{const r=norm(o.meta&&!o.m?{m:o.meta,a:o.a}:o);if(DB.list.some(x=>x.id==r.id))r.id=uid();DB.list.unshift(r);n++});R=null;render();DIRTY=false;stat("Imported");toast(n+" discovery imported")}catch(e){toast("Import failed. Not a valid discovery file")}el.value=""};rd.readAsText(f)}
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.m)R.m[d.m]=t.value;else if(d.n)q(d.n).n=t.value;else if(d.fn){const[k,x]=d.fn.split("|");fuo(k,x).n=t.value}else if(d.f){const[id,f]=d.f.split("|"),o=R.f.find(z=>z.id==id);o[f]=t.type=="checkbox"?t.checked:t.value}else return;save();if(d.m=="partner")$("#ttl").textContent=R.m.partner||"New discovery"});
+addEventListener("beforeunload",e=>{if(DIRTY&&DB.list.length){e.preventDefault();e.returnValue=""}});
 $("#hb").onclick=()=>go(V=="disc"?"home":"disc");
 render();
 
