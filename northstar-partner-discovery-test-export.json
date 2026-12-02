@@ -1,0 +1,593 @@
+{
+  "format": "partner-discovery",
+  "schemaVersion": 4,
+  "exportedAt": "2026-12-02T10:30:00.000Z",
+  "records": [
+    {
+      "schemaVersion": 4,
+      "id": "northstar-discovery-20261202",
+      "createdAt": 1796207400000,
+      "updatedAt": 1796207400000,
+      "archived": false,
+      "meta": {
+        "partner": "Northstar Digital Services Ltd",
+        "contact": "Sarah Mitchell – Head of Observability",
+        "attendees": "Sarah Mitchell (Head of Observability); James Patel (Splunk Practice Lead); Emma Collins (Managed Services Operations Manager); Alex Morgan (Partner Technical Manager)",
+        "date": "2026-12-02",
+        "owner": "Alex Morgan",
+        "objective": "Establish a realistic baseline of Northstar's Splunk practice, identify delivery and managed-service maturity gaps, and agree a practical joint development plan for the next two quarters.",
+        "notes": "Fictional test organisation. Northstar is a Leeds-based UK technology services provider with approximately 180 employees. It has worked with Splunk for four years and has a small but growing practice. Figures and statements in this record are invented for application testing and must not be treated as real partner information."
+      },
+      "conversation": {
+        "index": 12,
+        "serviceModels": [
+          "mssp",
+          "msp",
+          "proserv",
+          "resell"
+        ],
+        "answers": {
+          "intro": {
+            "text": "Northstar Digital Services is a UK-based technology services provider headquartered in Leeds, with delivery teams in Manchester and Bristol. The business has around 180 employees and serves mid-market and enterprise customers across financial services, retail, manufacturing and the public sector. Its established strengths are cloud migration, infrastructure operations, security services and Microsoft platforms. Splunk is a growing part of the portfolio, but it is not yet one of the company's largest practices. The leadership team wants to build a more repeatable observability and security proposition rather than relying mainly on individual customer projects.",
+            "followups": {
+              "0": "Financial services and retail are the two strongest target sectors. Public sector work is attractive but procurement cycles are longer.",
+              "1": "The core propositions are cloud and infrastructure managed services, security operations, and project-based platform implementation.",
+              "2": "Northstar differentiates through UK-based service delivery, strong customer relationships and the ability to combine platform engineering with ongoing operations."
+            }
+          },
+          "splunk-journey": {
+            "text": "Northstar began working with Splunk approximately four years ago after inheriting a customer environment during a wider infrastructure transformation. The practice has grown through referrals and a small number of strategic accounts. There is executive support for growth, although investment is still competing with Microsoft and cloud initiatives. James Patel owns the day-to-day Splunk practice and reports into the Director of Technology Services.",
+            "followups": {
+              "0": "James Patel is the named practice lead. Sarah Mitchell sponsors the observability proposition at leadership level, but there is no dedicated Splunk business development owner.",
+              "1": "Splunk is viewed as a strategic growth area, particularly for security analytics and complex observability use cases. It is not yet a top-three vendor relationship by revenue.",
+              "2": "The strongest success has been repeat work with two financial services customers. The main difficulty has been finding experienced engineers quickly enough to support new opportunities."
+            }
+          },
+          "services": {
+            "text": "The current offer includes licence resale, platform implementation, data onboarding, dashboard development, health checks and a small managed Splunk operations service. The managed service currently supports six customer environments, mostly during UK business hours. A separate security operations team uses Splunk at two customers, but the service catalogue and operating model are not yet fully standardised.",
+            "followups": {
+              "0": "Six customers are on a recurring managed platform arrangement. A further four have received project or advisory services in the last 12 months.",
+              "1": "Managed platform support is generally 08:00–18:00 UK weekdays with an on-call escalation for priority incidents. There is no 24/7 Splunk-specific service today.",
+              "2": "The team has reusable onboarding checklists and a set of internal dashboards, but these are not yet maintained as a formal product with versioning and release ownership.",
+              "3": "Most work is sold as a scoped project or monthly managed service. There are early discussions about packaging a security monitoring offer."
+            }
+          },
+          "technical": {
+            "text": "The technical team is comfortable with core Splunk Enterprise administration, search, forwarder deployment, data onboarding and dashboard development. Two engineers have substantial hands-on experience with Enterprise Security. Splunk Cloud migrations have been completed, but the team has limited experience designing larger multi-site or high-volume architectures. ITSI and Observability Cloud experience is currently limited to demonstrations and small proof-of-concepts.",
+            "followups": {
+              "0": "SPL and data onboarding are the strongest shared skills. Advanced ES content engineering and architecture are concentrated in two individuals.",
+              "1": "The team has delivered two Splunk Cloud migrations and several Enterprise upgrades. It has not yet led a large-scale ITSI implementation.",
+              "2": "The main technical concern is capacity and resilience design for larger customers, rather than day-to-day administration."
+            }
+          },
+          "people": {
+            "text": "There are eight people who contribute to Splunk work: one practice lead, four platform or data engineers, two security analysts and one service delivery manager. Three engineers have current Splunk certifications, with another preparing for certification. Skills are unevenly distributed and the team recognises a key-person dependency around ES content and architecture.",
+            "followups": {
+              "0": "Three staff hold current Splunk certifications. Two others have completed training but have not yet sat the relevant exams.",
+              "1": "James and one senior engineer are the main escalation points for architecture. One security engineer owns most of the ES content knowledge.",
+              "2": "The proposed plan is to certify two more engineers during H1 2027 and establish monthly internal knowledge-sharing sessions."
+            }
+          },
+          "delivery": {
+            "text": "Project delivery uses the company's standard professional services methodology, including statements of work, project plans, change control and customer handover. Splunk-specific technical quality gates vary by project. There is no single maintained reference implementation or mandatory peer review checklist for all Splunk deployments. Operational runbooks exist for the managed service but some are stored in team folders and are not consistently reviewed.",
+            "followups": {
+              "0": "Project managers own delivery governance. Technical design approval is normally provided by James or the senior platform engineer.",
+              "1": "A standard change process is used, but Splunk-specific acceptance criteria and rollback steps are not consistently documented.",
+              "2": "Runbooks are reviewed after significant incidents, but there is no scheduled quarterly review owner for every document."
+            }
+          },
+          "managed": {
+            "text": "The managed platform service covers health monitoring, upgrades, licence and ingest reviews, backup checks and incident response. Security monitoring is delivered by a separate SOC team using a mixture of Splunk and other tooling. Customer environments are logically separated and access is role-based. Service reporting is currently assembled manually each month. The business has no formal Splunk-specific 24/7 support rota.",
+            "followups": {
+              "0": "Six managed platform customers are supported. Two of these also consume security monitoring services.",
+              "1": "Customer data is separated by environment and access roles. The team has not yet completed a documented review of all Splunk service-account privileges.",
+              "2": "Monthly reports include availability, ingest trends and incidents, but do not yet provide consistent service outcome or detection effectiveness measures."
+            }
+          },
+          "automation": {
+            "text": "Automation is developing but remains inconsistent. Ansible is used for parts of server configuration and deployment, while Splunk configuration changes are often applied manually or through local scripts. The team has started storing selected configuration and knowledge objects in Git, but there is no standard CI/CD pipeline or formal automated test process across customer environments.",
+            "followups": {
+              "0": "Ansible is used for operating system and some deployment tasks. Splunk app and configuration promotion remains partly manual.",
+              "1": "There are scripts for common health checks and onboarding tasks, but ownership and documentation vary.",
+              "2": "The team wants to reduce repetitive operational effort and improve consistency before adding more managed-service customers."
+            }
+          },
+          "commercial": {
+            "text": "Revenue comes from licence resale, project implementation and recurring managed services. The recurring component is growing but still represents a minority of Splunk-related revenue. Deal qualification and quoting are handled by account teams with input from the practice lead. There is no formal attach-rate target for services, and profitability is not consistently reviewed at the individual service-line level.",
+            "followups": {
+              "0": "The practice lead estimates that roughly 65% of current Splunk-related revenue is licence resale, 25% professional services and 10% recurring managed services.",
+              "1": "Services are attached to most new implementation deals, but not consistently to renewals or licence-only opportunities.",
+              "2": "The main commercial constraint is the availability of skilled delivery capacity and uncertainty around the effort required for complex onboarding."
+            }
+          },
+          "gtm": {
+            "text": "The sales team has a general understanding of Splunk but confidence varies significantly. Most opportunities originate from existing customer relationships or referrals from the security and cloud teams. Marketing has produced a small number of joint case studies, but there is no dedicated Splunk campaign calendar or clearly defined ideal customer profile. The practice lead is frequently involved late in the sales cycle.",
+            "followups": {
+              "0": "The strongest opportunities are with existing customers that have security analytics or complex infrastructure monitoring requirements.",
+              "1": "Sales would benefit from a short qualification guide, clear service descriptions and examples of customer outcomes.",
+              "2": "The team has two referenceable customers, subject to approval for external use. No formal pipeline dashboard tracks Splunk opportunities end to end."
+            }
+          },
+          "ambition": {
+            "text": "Northstar wants to double Splunk-related services revenue over the next 18–24 months, increase recurring managed-service revenue and become more credible in security analytics and observability. The leadership team is interested in developing a repeatable managed security monitoring offer, but wants to strengthen the technical and operational foundations first. The main blockers are experienced resource capacity, repeatable delivery processes and a clearer go-to-market proposition.",
+            "followups": {
+              "0": "The initial ambition is to grow from six managed platform customers to approximately twelve, subject to hiring and service automation.",
+              "1": "The biggest near-term blocker is a shortage of experienced engineers who can lead complex architecture and ES engagements.",
+              "2": "Leadership is willing to fund training and some tooling improvements if there is a clear plan, measurable milestones and a credible revenue case."
+            }
+          },
+          "joint": {
+            "text": "Both sides agreed that the immediate priority should be a focused enablement plan rather than a broad portfolio expansion. The proposed first steps are to validate the managed service operating model, review architecture and security controls, create a repeatable sales qualification pack, and agree a certification plan. A follow-up workshop should define the target operating model and owners for the next 90 days.",
+            "followups": {
+              "0": "Northstar will nominate an operational owner for the Splunk managed service and confirm the current runbook inventory.",
+              "1": "The partner technical manager will arrange an architecture and security review session with the platform team.",
+              "2": "The practice lead and account director will draft a simple pipeline and services attach-rate baseline before the next quarterly review."
+            }
+          }
+        }
+      },
+      "assessment": {
+        "answers": {
+          "biz.0": {
+            "state": "in",
+            "confidence": "partner",
+            "notes": "Target sectors are identified and align with existing customer relationships. Financial services and retail are the current priorities.",
+            "followups": {
+              "0": "Prioritise existing accounts with security analytics and complex infrastructure monitoring needs."
+            },
+            "sources": []
+          },
+          "biz.1": {
+            "state": "in",
+            "confidence": "partner",
+            "notes": "Organisation scale, locations and core service lines were described consistently by attendees.",
+            "followups": {},
+            "sources": []
+          },
+          "biz.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "There is a growth ambition and leadership sponsorship, but no fully owned plan with budget, milestones and named commercial accountability.",
+            "followups": {
+              "0": "Convert the 18–24 month ambition into quarterly targets and a funded resource plan."
+            },
+            "sources": []
+          },
+          "biz.3": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Splunk is strategically relevant but competes for investment with larger Microsoft and cloud practices.",
+            "followups": {},
+            "sources": []
+          },
+          "biz.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "Partner programme tier and specialisation objectives were not confirmed during this session.",
+            "followups": {},
+            "sources": []
+          },
+          "port.0": {
+            "state": "in",
+            "confidence": "partner",
+            "notes": "Active resale, implementation and support across Enterprise and Enterprise Security. Cloud experience exists through migration projects.",
+            "followups": {},
+            "sources": []
+          },
+          "port.1": {
+            "state": "in",
+            "confidence": "evidence",
+            "notes": "Lifecycle services include advisory, implementation, migration, onboarding, optimisation and managed operations. Validate service catalogue wording.",
+            "followups": {},
+            "sources": []
+          },
+          "port.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Six managed customer environments are supported, but coverage is business-hours with limited formal service tiers.",
+            "followups": {
+              "0": "Document service hours, SLAs, customer responsibilities and escalation paths."
+            },
+            "sources": []
+          },
+          "port.3": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Internal dashboards, scripts and onboarding checklists exist but lack formal product ownership and release management.",
+            "followups": {},
+            "sources": []
+          },
+          "port.4": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Some repeatable offers exist, but packaging and consistent pricing need further validation.",
+            "followups": {},
+            "sources": []
+          },
+          "skills.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Three current certifications across eight contributors; two further staff are preparing for certification.",
+            "followups": {},
+            "sources": []
+          },
+          "skills.1": {
+            "state": "in",
+            "confidence": "partner",
+            "notes": "Core platform administration, SPL, onboarding and dashboards are established. Advanced architecture and ES content are concentrated in a small number of people.",
+            "followups": {},
+            "sources": []
+          },
+          "skills.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Training is encouraged but there is no formal role-based learning path or protected development time.",
+            "followups": {
+              "0": "Agree certification targets and internal mentoring responsibilities for H1 2027."
+            },
+            "sources": []
+          },
+          "skills.3": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No clear succession or cover plan for the small number of advanced ES and architecture specialists.",
+            "followups": {},
+            "sources": []
+          },
+          "skills.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "Formal skills matrix and utilisation data were not available at the meeting.",
+            "followups": {},
+            "sources": []
+          },
+          "sop.0": {
+            "state": "partial",
+            "confidence": "evidence",
+            "notes": "Corporate project governance is documented, but Splunk-specific delivery standards vary by engineer and project.",
+            "followups": {},
+            "sources": []
+          },
+          "sop.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Runbooks exist for the managed service but ownership, version control and review cadence are inconsistent.",
+            "followups": {},
+            "sources": []
+          },
+          "sop.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Change management is in place at company level; Splunk-specific test, approval and rollback evidence is not consistently retained.",
+            "followups": {},
+            "sources": []
+          },
+          "sop.3": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Peer review occurs informally for higher-risk changes but is not a mandatory quality gate.",
+            "followups": {},
+            "sources": []
+          },
+          "sop.4": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No formal quarterly review process for the full Splunk operational documentation set.",
+            "followups": {},
+            "sources": []
+          },
+          "auto.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Ansible and scripts support selected deployment and health-check activities; configuration management is not yet standardised across environments.",
+            "followups": {},
+            "sources": []
+          },
+          "auto.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Some configuration and knowledge objects are held in Git, but repository structure and promotion workflow vary.",
+            "followups": {},
+            "sources": []
+          },
+          "auto.2": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No consistent automated validation or CI/CD pipeline for Splunk configuration changes.",
+            "followups": {},
+            "sources": []
+          },
+          "auto.3": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Automation opportunities are understood but not prioritised through a measured backlog.",
+            "followups": {},
+            "sources": []
+          },
+          "auto.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "No agreed automation KPI or baseline for engineering effort saved.",
+            "followups": {},
+            "sources": []
+          },
+          "sec.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Security monitoring is delivered for two customers using Splunk, alongside other SOC tooling. The Splunk-specific service boundary needs clearer definition.",
+            "followups": {},
+            "sources": []
+          },
+          "sec.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Role-based access and logical customer separation are in place. A documented service-account privilege review remains outstanding.",
+            "followups": {},
+            "sources": []
+          },
+          "sec.2": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No formal evidence of a recurring Splunk-specific security configuration review or customer-facing control assurance pack.",
+            "followups": {},
+            "sources": []
+          },
+          "sec.3": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Incident escalation exists through the wider SOC process, but Splunk-specific response playbooks require validation.",
+            "followups": {},
+            "sources": []
+          },
+          "sec.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "External assurance and audit evidence for the Splunk managed service was not reviewed.",
+            "followups": {},
+            "sources": []
+          },
+          "plat.0": {
+            "state": "in",
+            "confidence": "partner",
+            "notes": "The team has delivered Enterprise deployments, upgrades and two Splunk Cloud migrations.",
+            "followups": {},
+            "sources": []
+          },
+          "plat.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Reference designs are informal. Larger scale, resilience and disaster recovery patterns need to be documented and peer reviewed.",
+            "followups": {},
+            "sources": []
+          },
+          "plat.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Operational health checks and ingest reviews are performed, but capacity forecasting and proactive cost governance vary by customer.",
+            "followups": {},
+            "sources": []
+          },
+          "plat.3": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Backup and recovery tasks are included in the managed service, but recovery objectives and test evidence need confirmation.",
+            "followups": {},
+            "sources": []
+          },
+          "plat.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "No detailed architecture artefacts were supplied during the discovery meeting.",
+            "followups": {},
+            "sources": []
+          },
+          "comm.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Revenue mix is understood at a high level but not routinely reported by service line.",
+            "followups": {},
+            "sources": []
+          },
+          "comm.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Services attach to most implementation deals but not consistently to licence renewals and other opportunities.",
+            "followups": {},
+            "sources": []
+          },
+          "comm.2": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Pricing and scoping are based on practice-lead input; there is limited standard effort data for complex engagements.",
+            "followups": {},
+            "sources": []
+          },
+          "comm.3": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No formal services attach-rate or recurring revenue target is in place.",
+            "followups": {},
+            "sources": []
+          },
+          "comm.4": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "Margin and delivery utilisation by Splunk service line were not available for review.",
+            "followups": {},
+            "sources": []
+          },
+          "gtm.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Existing customers and referrals generate most opportunities; target account selection is not yet systematic.",
+            "followups": {},
+            "sources": []
+          },
+          "gtm.1": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Sales capability varies. A qualification guide and service proposition training would improve consistency.",
+            "followups": {},
+            "sources": []
+          },
+          "gtm.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Two potentially referenceable customers exist, subject to customer approval and agreed case-study content.",
+            "followups": {},
+            "sources": []
+          },
+          "gtm.3": {
+            "state": "gap",
+            "confidence": "partner",
+            "notes": "No dedicated campaign calendar or end-to-end Splunk pipeline dashboard.",
+            "followups": {},
+            "sources": []
+          },
+          "gtm.4": {
+            "state": "partial",
+            "confidence": "assumption",
+            "notes": "Sales blockers are understood informally but are not captured in a regular partner pipeline review.",
+            "followups": {},
+            "sources": []
+          },
+          "eco.0": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Splunk is positioned alongside cloud, security and infrastructure services, with some joint customer opportunities.",
+            "followups": {},
+            "sources": []
+          },
+          "eco.1": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "Specific integrations and published Splunkbase assets were not reviewed.",
+            "followups": {},
+            "sources": []
+          },
+          "eco.2": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "Internal collaboration with cloud and SOC teams is active, but there is no formal cross-practice opportunity process.",
+            "followups": {},
+            "sources": []
+          },
+          "eco.3": {
+            "state": "unknown",
+            "confidence": "assumption",
+            "notes": "Vendor ecosystem priorities and formal alliance plans require a separate discussion.",
+            "followups": {},
+            "sources": []
+          },
+          "eco.4": {
+            "state": "partial",
+            "confidence": "partner",
+            "notes": "There is appetite for joint account planning and customer references, but ownership and cadence are not yet agreed.",
+            "followups": {},
+            "sources": []
+          }
+        }
+      },
+      "findings": [
+        {
+          "id": "finding-skilled-capacity",
+          "type": "operational-risk",
+          "severity": "High",
+          "priority": "High",
+          "source": "engineer",
+          "area": "Expertise and certification",
+          "owner": "James Patel – Splunk Practice Lead",
+          "description": "The Splunk practice has a concentration of advanced architecture and Enterprise Security knowledge in two individuals. Absence or competing project commitments could delay delivery and constrain growth.",
+          "evidence": "Partner identified two key escalation points and confirmed that advanced ES content knowledge is concentrated in one security engineer.",
+          "impact": "Delivery bottlenecks, slower opportunity response and increased operational dependency as the customer base grows.",
+          "action": "Create a skills and succession matrix, identify two additional engineers for structured mentoring, and agree certification milestones for H1 2027.",
+          "followup": true
+        },
+        {
+          "id": "finding-managed-service-model",
+          "type": "service",
+          "severity": "",
+          "priority": "High",
+          "source": "partner",
+          "area": "Portfolio and services",
+          "owner": "Emma Collins – Managed Services Operations Manager",
+          "description": "The managed Splunk platform service is operating across six customer environments, but service tiers, service boundaries and customer-facing outcomes are not consistently documented.",
+          "evidence": "Business-hours support is provided with on-call escalation for priority incidents. Monthly reporting is manually assembled and service measures vary by customer.",
+          "impact": "Scaling the service may increase operational effort and create inconsistent customer expectations.",
+          "action": "Document the service catalogue, hours, SLAs, escalation model, responsibilities and standard monthly service report.",
+          "followup": true
+        },
+        {
+          "id": "finding-security-controls",
+          "type": "security-risk",
+          "severity": "Medium",
+          "priority": "High",
+          "source": "engineer",
+          "area": "Security and compliance services",
+          "owner": "Emma Collins – Managed Services Operations Manager",
+          "description": "Customer separation and role-based access are described as implemented, but a complete review of Splunk service-account privileges and supporting control evidence has not been completed.",
+          "evidence": "Partner confirmed logical separation and role-based access; privilege review and audit artefacts remain outstanding.",
+          "impact": "Potential over-privileged service accounts or insufficient evidence during customer assurance and audit activity.",
+          "action": "Perform and record a service-account and role review across managed environments, then add the review to the operational assurance calendar.",
+          "followup": true
+        },
+        {
+          "id": "finding-change-automation",
+          "type": "technical-risk",
+          "severity": "Medium",
+          "priority": "Medium",
+          "source": "engineer",
+          "area": "Automation and tooling",
+          "owner": "James Patel – Splunk Practice Lead",
+          "description": "Splunk configuration changes are still partly manual and do not follow a consistent automated validation and promotion process.",
+          "evidence": "Ansible and Git are used selectively, but there is no common CI/CD pipeline or automated test process.",
+          "impact": "Higher change effort, inconsistent customer configuration and increased risk of avoidable deployment errors.",
+          "action": "Select one representative non-production environment and pilot version-controlled configuration promotion with documented validation and rollback steps.",
+          "followup": true
+        },
+        {
+          "id": "finding-commercial-baseline",
+          "type": "commercial-risk",
+          "severity": "Medium",
+          "priority": "Medium",
+          "source": "partner",
+          "area": "Commercials and business model",
+          "owner": "Sarah Mitchell – Head of Observability",
+          "description": "The partner has a growth ambition but lacks a consistent baseline for recurring revenue, service attach rate, margin and delivery utilisation.",
+          "evidence": "Revenue mix was estimated during the discussion, but service-line profitability and attach-rate reporting are not routinely available.",
+          "impact": "Investment decisions and growth plans may be based on incomplete commercial information.",
+          "action": "Build a simple quarterly Splunk practice scorecard covering pipeline, licence and services revenue, recurring revenue, attach rate and delivery capacity.",
+          "followup": true
+        },
+        {
+          "id": "finding-gtm-enablement",
+          "type": "enablement",
+          "severity": "",
+          "priority": "High",
+          "source": "agreed",
+          "area": "Go-to-market and customers",
+          "owner": "Sarah Mitchell – Head of Observability",
+          "description": "Sales teams need a clearer qualification approach and more confidence explaining Northstar's Splunk services and customer outcomes.",
+          "evidence": "Most opportunities originate through existing relationships and the practice lead is often brought into the sales cycle late.",
+          "impact": "Potential opportunities may be missed or poorly scoped, increasing sales-cycle time and delivery estimation risk.",
+          "action": "Create a concise qualification guide, service overview and two customer use-case summaries; run a sales enablement session.",
+          "followup": true
+        },
+        {
+          "id": "finding-joint-plan",
+          "type": "growth",
+          "severity": "",
+          "priority": "High",
+          "source": "agreed",
+          "area": "Partner development",
+          "owner": "Alex Morgan – Partner Technical Manager",
+          "description": "There is a credible opportunity to grow the managed platform and security analytics propositions if operational foundations are strengthened first.",
+          "evidence": "Partner expressed an ambition to approximately double services revenue over 18–24 months and grow managed platform customers from six to around twelve.",
+          "impact": "A coordinated plan could improve recurring revenue and deepen customer relationships; premature expansion could increase delivery risk.",
+          "action": "Hold a 90-day operating model workshop, confirm owners and milestones, and review progress at the next quarterly partner meeting.",
+          "followup": true
+        }
+      ]
+    }
+  ]
+}
